@@ -2,12 +2,12 @@
 # المستودع: https://github.com/helwan-linux/hel-maze
 
 pkgname=hel-maze
-pkgver=1.0
-pkgrel=5 # رفعنا الإصدار بسبب إضافة نظام الديمو
+pkgver=2.0
+pkgrel=1
 pkgdesc="لعبة متاهة تعليمية رسمية لتوزيعة Helwan Linux مع نظام عرض تلقائي"
 arch=('x86_64')
 url="https://github.com/helwan-linux/hel-maze"
-license=('GPL')
+license=('MIT')
 depends=('gtk3')
 makedepends=('gcc' 'pkg-config')
 source=("git+https://github.com/helwan-linux/hel-maze.git")
@@ -16,7 +16,7 @@ sha256sums=('SKIP')
 build() {
   cd "$srcdir/hel-maze/maze"
   # بناء البرنامج مباشرة - الـ gcc سيتعرف على demo.h تلقائياً لوجوده في نفس المجلد
-  gcc main.c -o hel-maze $(pkg-config --cflags --libs gtk+-3.0)
+  gcc -O2 main.c -o hel-maze $(pkg-config --cflags --libs gtk+-3.0) -lm
 }
 
 package() {

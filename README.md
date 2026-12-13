@@ -7,21 +7,21 @@
 ## 🕹️ User Guide: How to Play
 
 ### 🎯 Objective
-
-The goal is simple but challenging: Navigate your player through a randomly generated maze to reach the **Green Exit Square** before the timer runs out.
+Cross the maze and reach the glowing **exit portal** before the timer runs out. **50 campaign levels** in **10 themed worlds**, plus an **Endless mode** that never stops getting harder.
 
 ### 🎮 Controls
+* **Arrow Keys / WASD** → Move (hold to run smoothly)
+* **Space** → Plant a bomb (Level 9+)
+* **P / Esc** → Pause · **M** → Mute · **Enter** → Confirm / next level
 
-* **Arrow Keys** → Move the blue player (Up, Down, Left, Right)
-* **Enter Key** → Restart the game or proceed to the next level after a win/loss
-* **Options Menu** → Access the *How to Play* manual and *About* info directly from the game window
-
-### ⚙️ Game Features
-
-* **Fog of War** → You can only see a small radius around your player. Explore carefully!
-* **Yellow Coins** → Collect these to gain **+10 Score** and **+5 seconds** of bonus time
-* **Red Enemy** → A smart AI entity that chases you. It gets faster and more aggressive as you reach higher levels
-* **Infinite Levels** → Each time you win, a new, more difficult maze is generated
+### ⚙️ Features
+* **10 worlds**: Neon Grid, Emerald Caves, Crimson Forge, Frozen Halls, Sand Tombs, Void Rift, Toxic Swamp, Cyber City, Storm Peak, Helwan Core
+* **4 enemy types**: Chaser (BFS), Wanderer, Phantom (moves through walls), Hunter (fast)
+* **Keys & Doors**, **Lives (♥)**, **Traps**, **Bombs**
+* **Power-ups**: Shield (kills enemies), Freeze, Vision (reveals the map), Heart
+* **Fog of war** from World 2 with map memory
+* **Star ratings** (1–3) per level, level select screen, auto demo
+* **Progress saved** to `~/.config/helwan-maze/save.txt`
 
 ---
 
@@ -42,7 +42,7 @@ To compile the game on Helwan Linux (or any Arch-based system), ensure you have 
 You can compile the source code using the following command in your terminal:
 
 ```bash
-gcc main.c -o helwan-maze `pkg-config --cflags --libs gtk+-3.0` -lm
+gcc -O2 main.c -o hel-maze `pkg-config --cflags --libs gtk+-3.0` -lm
 ```
 
 ### 🤝 Contribution Areas
